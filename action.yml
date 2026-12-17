@@ -43,15 +43,18 @@ inputs:
     description: Maximum number of published findings (most severe first)
     default: "20"
   max-diff-chars:
-    description: Larger diffs are truncated at file boundaries
+    description: Diff size one reviewer sees; larger diffs are reviewed in batches (see max-batches)
     default: "150000"
+  max-batches:
+    description: Diffs larger than max-diff-chars are reviewed in up to this many batches of max-diff-chars each, fewer if the review time cannot give every reviewer two minutes; what does not fit is truncated at file boundaries
+    default: "3"
   output-dir:
     description: Where findings.json, the context and the Conductor log are written, relative to the workspace
     default: reviewer-output
 
 runs:
   using: docker
-  image: docker://registry.gitlab.com/apperturedev/reviewer-workflow:1.8.3
+  image: docker://registry.gitlab.com/apperturedev/reviewer-workflow:1.9.0
   env:
     REVIEWER_GITHUB_TOKEN: ${{ inputs.github-token }}
     REVIEWER_PROVIDER: ${{ inputs.provider }}
@@ -66,4 +69,5 @@ runs:
     REVIEWER_TIMEOUT_MINUTES: ${{ inputs.review-timeout-minutes }}
     REVIEWER_MAX_FINDINGS: ${{ inputs.max-findings }}
     REVIEWER_MAX_DIFF_CHARS: ${{ inputs.max-diff-chars }}
+    REVIEWER_MAX_BATCHES: ${{ inputs.max-batches }}
     REVIEWER_OUTPUT_DIR: ${{ inputs.output-dir }}

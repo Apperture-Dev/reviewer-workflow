@@ -56,9 +56,13 @@ on:
         type: string
         default: "20"
       max-diff-chars:
-        description: Larger diffs are truncated at file boundaries
+        description: Diff size one reviewer sees; larger diffs are reviewed in batches (see max-batches)
         type: string
         default: "150000"
+      max-batches:
+        description: Diffs larger than max-diff-chars are reviewed in up to this many batches of max-diff-chars each, fewer if the review time cannot give every reviewer two minutes; what does not fit is truncated at file boundaries
+        type: string
+        default: "3"
       output-dir:
         description: Where findings.json, the context and the Conductor log are written, relative to the workspace
         type: string
@@ -91,7 +95,7 @@ jobs:
         with:
           persist-credentials: false
       # The release job pins this to the same version as the workflow.
-      - uses: Apperture-Dev/reviewer-workflow@v1.8.3
+      - uses: Apperture-Dev/reviewer-workflow@v1.9.0
         with:
           provider: ${{ inputs.provider }}
           model: ${{ inputs.model }}
@@ -105,6 +109,7 @@ jobs:
           review-timeout-minutes: ${{ inputs.review-timeout-minutes }}
           max-findings: ${{ inputs.max-findings }}
           max-diff-chars: ${{ inputs.max-diff-chars }}
+          max-batches: ${{ inputs.max-batches }}
           output-dir: ${{ inputs.output-dir }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
