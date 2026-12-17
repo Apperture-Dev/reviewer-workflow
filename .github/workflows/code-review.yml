@@ -95,7 +95,7 @@ jobs:
         with:
           persist-credentials: false
       # The release job pins this to the same version as the workflow.
-      - uses: Apperture-Dev/reviewer-workflow@v1.9.1
+      - uses: Apperture-Dev/reviewer-workflow@v1.9.2
         with:
           provider: ${{ inputs.provider }}
           model: ${{ inputs.model }}
